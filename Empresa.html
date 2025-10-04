@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RR Motos | Venta de Motocicletas</title>
+    <style>
+        /* --- Estilos Generales y Reseteo --- */
+        :root {
+            --color-principal: #1a1a1a;
+            --color-secundario: #333;
+            --color-texto: #e0e0e0;
+            --color-claro: #f5f5f5;
+            --color-acentuado: #666;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-principal);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-claro);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        
+        h2 { font-size: 2.5em; margin-bottom: 20px; }
+        h3 { font-size: 1.8em; }
+
+        a {
+            text-decoration: none;
+            color: var(--color-texto);
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* --- Navegación Fija --- */
+        header {
+            background-color: rgba(26, 26, 26, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5em;
+            letter-spacing: 3px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav a {
+            font-weight: bold;
+            transition: color 0.3s ease-in-out;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--color-claro);
+            border-bottom: 2px solid var(--color-claro);
+        }
+
+        /* --- Sección Hero --- */
+        #inicio {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1920x1080/000000/cccccc?text=RR+Motos') no-repeat center center/cover;
+            color: var(--color-claro);
+            flex-direction: column;
+        }
+
+        #inicio h2 {
+            font-size: 4em;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .cta-button {
+            background-color: var(--color-claro);
+            color: var(--color-principal);
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-acentuado);
+            color: var(--color-claro);
+            transform: scale(1.05);
+        }
+
+        /* --- Sección de la Empresa --- */
+        #empresa table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: var(--color-secundario);
+        }
+
+        #empresa td {
+            padding: 30px;
+            vertical-align: top;
+        }
+
+        #empresa .image-col { width: 40%; }
+        #empresa .text-col { width: 60%; }
+
+        #empresa img {
+            border: 1px solid var(--color-acentuado);
+            border-radius: 5px;
+        }
+
+        #empresa p { color: var(--color-texto); }
+
+        /* --- Sección de Productos --- */
+        #productos table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        #productos th, #productos td {
+            padding: 20px;
+            border-bottom: 1px solid var(--color-acentuado);
+        }
+
+        #productos img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        #productos img:hover { transform: scale(1.1); }
+
+        #productos .product-button {
+            background-color: #25D366; /* Color de WhatsApp */
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+        }
+
+        #productos .product-button:hover { opacity: 0.8; }
+
+        /* --- Sección de Galería --- */
+        #galeria table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        #galeria td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        #galeria img {
+            width: 100%;
+            max-width: 350px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid var(--color-acentuado);
+            transition: box-shadow 0.3s ease;
+        }
+
+        #galeria img:hover { box-shadow: 0 0 15px rgba(255, 255, 255, 0.2); }
+
+        /* --- Sección de Contacto --- */
+        #contacto form {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+            margin: auto;
+            background-color: var(--color-secundario);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        #contacto label {
+            font-weight: bold;
+            color: var(--color-claro);
+        }
+
+        #contacto input, #contacto textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-acentuado);
+            border: none;
+            color: var(--color-claro);
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        #contacto textarea { resize: vertical; min-height: 150px; }
+
+        #contacto input::placeholder, #contacto textarea::placeholder { color: rgba(255, 255, 255, 0.5); }
+
+        #contacto .submit-button {
+            background-color: var(--color-claro);
+            color: var(--color-principal);
+            cursor: pointer;
+            font-size: 1.1em;
+            padding: 15px;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        #contacto .submit-button:hover { background-color: var(--color-acentuado); color: var(--color-claro); }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--color-secundario);
+            color: var(--color-texto);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 1px solid var(--color-acentuado);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header .container { flex-direction: column; }
+            nav ul { flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+            nav ul li { margin: 5px 10px; }
+            h2 { font-size: 2em; }
+            #inicio h2 { font-size: 2.5em; }
+            #empresa td { display: block; width: 100%; text-align: center; }
+            #productos table, #productos thead, #productos tbody, #productos th, #productos td, #productos tr { display: block; }
+            #productos thead { display: none; }
+            #productos tr { margin-bottom: 20px; border: 1px solid var(--color-acentuado); padding: 15px; border-radius: 5px; }
+            #productos td { border: none; padding: 10px; }
+            #galeria td { display: block; padding: 5px; }
+            #galeria img { max-width: 100%; }
+        }
+        .Parrafos{
+            text-align: center;
+            padding: 50px;
+         }
+        #Grupo{
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <img src="img/Black_Beige_Vintage_Retro_Motorcycle_Club_Community_Logo-removebg-preview.png" alt="Logo" width="200x100">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="Empresa.html">Empresa</a></li>
+                    <li><a href="Producto.html">Productos</a></li>
+                    <li><a href="Galeria.html">Galería</a></li>
+                    <li><a href="Contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <section id="empresa" class="container">
+        <h2>Nuestra Historia</h2>
+        <table>
+            <tr>
+                <td class="image-col"><img src="img/Imagen de la empresa.png" alt="Fundadores de RR Motos"></td>
+                <td class="text-col">
+                    <p>RR Motos fue fundada en 2010 por dos apasionados de las motocicletas, con la visión de crear un espacio donde la calidad y el servicio fueran la prioridad. Desde nuestros humildes comienzos, nos hemos dedicado a seleccionar las mejores máquinas para nuestros clientes, no solo vendiendo motos, sino también cultivando una comunidad de entusiastas que comparten la misma pasión por la libertad y el camino.</p>
+                    <p>Nuestra historia se construye con cada cliente satisfecho y con cada kilómetro recorrido. Creemos en la durabilidad, el rendimiento y, sobre todo, en la experiencia de conducción. En RR Motos, cada moto tiene una historia, y estamos aquí para ayudarte a escribir la tuya.</p>
+                </td>
+            </tr>
+        </table>
+    </section>
+    <section>
+        <h2>Misión</h2>
+        <p class="Parrafos">Nuestra misión es ofrecer motocicletas de alta calidad que no solo transporten a las personas de un lugar a otro, sino que las impulsen a vivir experiencias inolvidables. Nos dedicamos a ser el punto de partida de cada gran aventura, proporcionando máquinas que combinan rendimiento, seguridad y el espíritu de la libertad, creando así una comunidad de apasionados por la carretera.</p>
+        <hr>
+        <h2>visión</h2>
+        <p class="Parrafos">Aspiramos a ser la marca líder en el mercado de motocicletas, reconocida por nuestra excelencia, innovación constante y por nuestra capacidad de inspirar a las personas a explorar el mundo. Visualizamos un futuro donde cada motocicleta que vendemos sea un símbolo de libertad personal, aventura y un compromiso con la vida en su máxima expresión.</p>
+        <hr>
+        <h2>Valores</h2>
+        <nav>
+            <ul>
+                <ol>- Pación: Somos verdaderos entusiastas de las motocicletas y la cultura del motociclismo. Nuestra pasión es el motor que nos impulsa a ofrecer lo mejor en cada interacción.</ol>
+                <ol>- Aventura: Creemos que la vida es una colección de momentos, y las mejores se encuentran en el camino. Fomentamos y celebramos el espíritu de la exploración en cada uno de nuestros clientes.</ol>
+                <ol>- Integridad: Actuamos con honestidad, transparencia y ética en todas nuestras operaciones, construyendo relaciones de confianza a largo plazo con nuestros clientes y socios.</ol>
+                <ol>- Comunidad: Más que una marca, somos un punto de encuentro para los amantes de las dos ruedas. Nos esforzamos por crear un espacio donde los riders puedan compartir sus historias, experiencias y conocimientos.Estamos en una búsqueda constante de las últimas tecnologías y diseños para ofrecer motocicletas que no solo cumplan, sino que superen las expectativas de nuestros clientes.</ol>
+                <ol>- Innovación: Estamos en una búsqueda constante de las últimas tecnologías y diseños para ofrecer motocicletas que no solo cumplan, sino que superen las expectativas de nuestros clientes.</ol>
+            </ul>
+        </nav>
+        <hr>
+    </section>
+    <section>
+        <h2>Equipo</h2>
+        <img src="img/Grupo.png" alt="grupo" width="450x60" id="Grupo">
+
+    </section>
+
+
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 RR Motos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
